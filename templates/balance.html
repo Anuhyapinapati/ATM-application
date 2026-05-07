@@ -1,0 +1,78 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>Balance</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .balance-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+    }
+
+    .balance-card {
+        background: white;
+        padding: 40px;
+        width: 350px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .balance-card h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .balance-amount {
+        font-size: 32px;
+        font-weight: bold;
+        color: #28a745;
+        margin: 20px 0;
+    }
+
+    .status {
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    .high {
+        color: green;
+    }
+
+    .medium {
+        color: orange;
+    }
+
+    .low {
+        color: red;
+    }
+</style>
+
+<div class="balance-container">
+    <div class="balance-card">
+
+        <h1>Account Balance</h1>
+
+        <p class="balance-amount">₹ {{ balance_amount }}</p>
+
+        {% if balance_amount > 1000 %}
+        <p class="status high">Balance Status: Good</p>
+
+        {% elif balance_amount >= 500 %}
+        <p class="status medium">Balance Status: Medium</p>
+
+        {% else %}
+        <p class="status low">Balance Status: Low Balance</p>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

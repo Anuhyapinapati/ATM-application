@@ -1,0 +1,78 @@
+{% extends 'dashboard.html' %}
+{% block title %}<title>Statements</title>{% endblock %}
+{% block content %}<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .table-container {
+        width: 60%;
+        margin: 30px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th {
+        background-color: #007bff;
+        color: white;
+        padding: 10px;
+        text-align: center;
+    }
+
+    td {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+</style>
+
+<div class="table-container">
+    <h1>Deposit Statements</h1>
+    <table>
+        <tr>
+            <th>Amount</th>
+            <th>Time</th>
+        </tr>
+        {% for i in deposit_userstatements %}
+        <tr>
+            <td>{{ i[0] }}</td>
+            <td>{{ i[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="table-container">
+    <h1>Withdraw Statements</h1>
+    <table>
+        <tr>
+            <th>Amount</th>
+            <th>Time</th>
+        </tr>
+        {% for i in withdraw_userstatements %}
+        <tr>
+            <td>{{ i[0] }}</td>
+            <td>{{ i[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

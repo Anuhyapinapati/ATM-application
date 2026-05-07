@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    {%block title%}<title>Bank Dashboard</title>{% endblock %}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* Header */
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            color: white;
+            margin-left: 15px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            background-color: #3498db;
+            transition: 0.3s;
+        }
+
+        .nav-buttons a:hover {
+            background-color: #2980b9;
+        }
+
+        .signout {
+            background-color: #e74c3c;
+        }
+
+        .signout:hover {
+            background-color: #c0392b;
+        }
+
+        /* Content */
+        .content {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            width: 250px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+    </style>
+    {% block style %}{% endblock %}
+
+</head>
+
+<body>
+
+
+    <div class="header">
+        <h2>Dashboard</h2>
+        <div class="nav-buttons">
+            <a href="{{url_for('withdraw')}}">Withdraw</a>
+            <a href="{{url_for('deposit')}}">Deposit</a>
+            <a href="{{url_for('balance')}}">Balance</a>
+            <a href="{{url_for('userstatements')}}">Statements</a>
+        </div>
+        {{request.cookies.get('user')}}
+        <form action="#" method="POST">
+            <button class="signout">Sign Out</button>
+        </form>
+
+    </div>
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>
